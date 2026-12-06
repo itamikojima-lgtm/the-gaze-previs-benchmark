@@ -35,3 +35,39 @@ jobs:
           python scripts/check_reproduction.py build/keyframes
       - name: Verify archive remains unchanged
         run: python scripts/verify_checksums.py
+
+  publish-v011:
+    # One-shot publication, only on the reviewed merge commit title.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v0.1.1 (#1)')
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-v0.1.1
+      cancel-in-progress: false
+    steps:
+      - name: Publish exact validated commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tag=v0.1.1
+          ref="repos/$GH_REPO/git/ref/tags/$tag"
+          if gh api "$ref" --jq '.object.sha' > tag-sha.txt 2>/dev/null; then
+            test "$(cat tag-sha.txt)" = "$TARGET_SHA"
+          else
+            gh api --method POST "repos/$GH_REPO/git/refs" -f "ref=refs/tags/$tag" -f "sha=$TARGET_SHA" > /dev/null
+          fi
+          test "$(gh api "$ref" --jq '.object.sha')" = "$TARGET_SHA"
+          if gh release view "$tag" --json isDraft,isPrerelease --jq '(.isDraft == false and .isPrerelease == false)' > release-state.txt 2>/dev/null; then
+            test "$(cat release-state.txt)" = true
+            echo "Release already published at the validated commit."
+          else
+            gh api "repos/$GH_REPO/contents/CHANGELOG.md?ref=$TARGET_SHA" --jq .content | base64 --decode > release-notes.md
+            gh release create "$tag" --verify-tag --title "THE GAZE — Previs Benchmark v0.1.1" --notes-file release-notes.md
+          fi
