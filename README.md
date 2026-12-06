@@ -1,4 +1,6 @@
-# THE GAZE — Previs Benchmark v0.1
+# THE GAZE — Previs Benchmark v0.1.1
+
+Release package: **v0.1.1**. Benchmark dataset and historical experiment: **v0.1**, unchanged. See [changelog](CHANGELOG.md).
 
 **Exploratory research release • single-shot case study**
 
@@ -17,9 +19,10 @@ A Clay reference video, environment atlas and reported prompt are included under
 See [reference materials](references/README.md) for the reported inputs, seed and separate usage terms.
 
 ## Reproduction
-Windows / Python 3.12.10 was tested in a fresh virtual environment with pinned packages in `requirements.txt`. From this directory:
+Windows / Python 3.12.10 was tested in a fresh virtual environment with pinned packages in `requirements.txt`. Clone the release tag with `git clone --branch v0.1.1 https://github.com/itamikojima-lgtm/the-gaze-previs-benchmark.git` (manifest coverage verification requires a Git checkout). From the repository directory:
 
 ```sh
+python scripts/verify_checksums.py
 python -m pip install -r requirements.txt
 python evaluation/verify_metrics.py
 python camera/build_overlay.py --source camera/camera_master_v293.json --output camera/derived_scene_v294.json
