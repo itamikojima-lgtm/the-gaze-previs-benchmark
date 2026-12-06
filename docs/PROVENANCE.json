@@ -1,0 +1,51 @@
+{
+  "status": "release v0.1; original source history described below",
+  "verified_original_git_blobs": {
+    "camera/camera_master_v293.json": "5f03d2f3c293c90ba9e8c5c3b8ccba6972e0656e",
+    "camera/frame_metrics.csv": "55f02e0dff684c463382f8ea6f3b60f2ddf309da",
+    "camera/historical_validation.json": "aedc9c9a36e322829cdc42adf8a66659655477a6",
+    "previs/keyframes/source_samples.json": "abe20300976aba362e20a42bb0b887db21d0c8dd",
+    "previs/keyframes/render.py": "historical pre-RC2 blob: 0d30ef4adc2b70e037758a0b7658f108bd214787; RC2 modified font handling",
+    "original_overlay_before_sanitization": "c478cc0a3eca930c93e163288cf5981f622102c7"
+  },
+  "verified_original_sha256": {
+    "manual_bbox_samples.csv": "3415980f6be525b0c5a707325be7541377b5534792545613f7b29ed4798cf30b",
+    "character_clay_720p.mp4": "a0c24e76db4a21da81bb196842da4740ddc4d7068b577cad0895568ee3b2ac9b",
+    "build_overlay.py_before_sanitization": "2897a48da5a351c53c34540b9be01fe86cd39895085ade5b323d7b2caa2842bc",
+    "validate_overlay.py": "8b26357c51bf4f34f47597374121288af37680cdc83c4fef007dc28829af5420"
+  },
+  "transformations": [
+    "Rename exported files; original camera bytes unchanged",
+    "Replace private source references in overlay/build script; preserve geometry",
+    "Curate run record and metrics; rewrite verification script to check local metrics",
+    "Recommended prompt transcribed from source; exact provider submission unverified",
+    "RC2 removes media, all comparison images, generation directory and Python cache; modifies renderer font handling. Historical hashes do not identify modified files.",
+    "RC2 removes media, all comparison images, generation directory and Python cache; modifies renderer font handling. Historical hashes do not identify modified files.",
+    "RC3 replaces unsupported bullet glyphs in comparison sheet headings with ASCII separators.",
+    "RC4 updates the proposed attribution label to Sound In Form; no code or numeric data changes.",
+    "Release adds approved file-specific license notices and removes superseded private-review notices."
+  ],
+  "withheld_assets": [
+    {
+      "role": "generated take",
+      "reason": "rights/audio/provider metadata not cleared",
+      "historical_sha256": "c91ba78d69a72f1d6eee3e86ff731ccca658f76fe938313f0d53b80c3ae4638b"
+    },
+    {
+      "role": "sync comparison",
+      "reason": "contains withheld generated footage"
+    },
+    {
+      "role": "character and environment art",
+      "reason": "rights and exact uploads unverified"
+    },
+    {
+      "role": "comparison images",
+      "reason": "derived from withheld media"
+    },
+    {
+      "role": "historical full Clay renderer/trace",
+      "reason": "not recovered"
+    }
+  ]
+}

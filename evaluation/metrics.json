@@ -1,0 +1,58 @@
+{
+  "status": "historical manual annotations; arithmetic reverified; not full-sequence camera error",
+  "bbox": {
+    "n": 8,
+    "total_reference_frames": 360,
+    "coverage_pct": 2.2222222222222223,
+    "grid_width": 320,
+    "grid_height": 180,
+    "selection": "purposive visible whole-person samples; not representative",
+    "center_mean_pct": 1.1983921948714102,
+    "center_p95_pct": 2.115066090849904,
+    "center_max_pct": 2.216909656999965,
+    "area_signed_mean_pct": 37.94161037019214,
+    "area_absolute_mean_pct": 37.94161037019214,
+    "area_p95_pct": 53.80916921298447,
+    "center_target_pct": 5,
+    "area_target_pct": 10
+  },
+  "historical_video": {
+    "clay": {
+      "frames": 360,
+      "fps": 24,
+      "width": 1280,
+      "height": 720,
+      "duration_s": 15,
+      "audio": false
+    },
+    "generated": {
+      "frames": 361,
+      "fps": 24,
+      "width": 1280,
+      "height": 720,
+      "video_duration_s": 15.041667,
+      "container_duration_s": 15.072,
+      "audio": true
+    },
+    "comparison": {
+      "frames": 360,
+      "fps": 24,
+      "width": 1920,
+      "height": 540
+    }
+  },
+  "historical_subjective_score": {
+    "total": 87,
+    "out_of": 100,
+    "formal_acceptance": false,
+    "independent_review": false
+  },
+  "unmeasured": [
+    "full sequence landmark error",
+    "silhouette IoU",
+    "event timing error",
+    "exact roll angle",
+    "3D camera reconstruction",
+    "physical optics"
+  ]
+}

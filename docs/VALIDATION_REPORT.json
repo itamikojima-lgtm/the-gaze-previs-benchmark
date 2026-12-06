@@ -1,0 +1,31 @@
+{
+  "status": "pre-release verification; release v0.1",
+  "date": "2026-12-06",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "dependencies": "fresh virtual environment; requirements.txt pins installed successfully"
+  },
+  "source_zip_sha256": "8a2458fea1f1254d82e5d84c4f60bb6cc72675229e360d403a44aa83b1b49358",
+  "source_manifest": {
+    "checked": 28,
+    "matched": 28
+  },
+  "rc2_tests": {
+    "bbox_verifier": "PASS exit 0; n=8; mean center 1.1983921948714102%; mean signed area 37.94161037019213%",
+    "build_overlay": "PASS exit 0; source blob check; camera arrays identical; generated background extensions equal packaged overlay",
+    "static_overlay": "PASS exit 0; 1801 samples, 172 proxies, 29916 rays, 0 hits and 0 tested overlap pairs",
+    "renderer": "RC3 renderer retested on Windows; exit 0; 10 pairs and 3 sheets; generated CSV matches archived CSV; ASCII separator fixes missing glyphs",
+    "pixel_comparison": "NOT RUN: archived 20 individual images not in source ZIP",
+    "full_video": "NOT REPRODUCED",
+    "focus_anomaly": "NOT INDEPENDENTLY RECOMPUTED; source value retained"
+  },
+  "historical_audit_only": {
+    "renderer_exit": "prior final audit reported exit 0",
+    "pixel_comparison": "prior final audit reported 20/20; supporting individual reference images unavailable in this RC2",
+    "focus": "prior audit reported 25 behind camera, one positive depth <0.05 m, hold interval 36 samples and max deviation ~1.48e-12 px; original outlier not reproduced"
+  },
+  "limits": "No independent verification of withheld media, annotation accuracy, or rights.",
+  "rc4_changes": "Attribution label updated to Sound In Form; no changes to code, numeric data, or validation inputs since RC3.",
+  "release_note": "License notices and attribution updated after approval; code and numeric data unchanged since RC3."
+}

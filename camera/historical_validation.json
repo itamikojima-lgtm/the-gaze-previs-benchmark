@@ -1,0 +1,36 @@
+{
+  "source_v292_sha256": "582d132894bf6b874eb3780b483d1dc363ab43f94720f568fb0e2f3d4c4bd35c",
+  "video_duration_s": 15.0,
+  "frame_count": 360,
+  "fps": 24.0,
+  "spatial_track_changed": false,
+  "time_control_changed": false,
+  "lens_track_changed": false,
+  "focus_lock_hold_interval_s": [
+    10.692857142857145,
+    10.992857142857144
+  ],
+  "focus_lock_hold_frames_24fps": 7,
+  "focus_lock_center_max_error_px": 0.0,
+  "focus_lock_center_rms_error_px": 0.0,
+  "focal_length_min_mm": 16.0,
+  "focal_length_max_mm": 100.0,
+  "focal_length_hold_mm": 100.0,
+  "camera_speed_max_mps": 34.54248871814604,
+  "camera_accel_max_mps2": 86.87829502470879,
+  "camera_rot_speed_max_deg_s": 205.11329569353575,
+  "motion_blur_px_min": 1,
+  "motion_blur_px_max": 9,
+  "motion_blur_speed_correlation": 0.8720670588444326,
+  "aperture_proxy_f_min": 1.8,
+  "aperture_proxy_f_max": 5.6,
+  "dof_strength_min": 0.05,
+  "dof_strength_max": 1.0,
+  "final_frame_matches_v292_spatially": true,
+  "limitations": [
+    "Depth of field is an image-space postprocess, not physical bokeh.",
+    "Motion blur is screen-space directional blur linked to camera speed and rotation.",
+    "Focus lock uses proxy eye landmarks; no eye animation.",
+    "Space trajectory, time-remap, and focal track are inherited from V2.9.2."
+  ]
+}

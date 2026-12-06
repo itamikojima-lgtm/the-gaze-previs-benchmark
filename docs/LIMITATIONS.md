@@ -1,0 +1,15 @@
+# Known limitations and unresolved issues
+
+1. One reported Seedance 2.5 take; no image-only control, repetitions, provider receipt, seed, exact submitted prompt, exact reference uploads or privacy-setting confirmation.
+2. Only 8/360 frames manually measured (2.22%); purposive visible-person selection. No full sequence landmark or silhouette audit, 3D camera reconstruction, exact roll or timing error. Bbox area confounded by proxy vs final character hair and clothing.
+3. Historical output: 361 frames / 15.041667 s video stream (15.072 s container) with AAC audio; silent 360-frame target not met. Generated footage is withheld, so these metadata are historical records, not newly re-probed.
+4. V2.9.4 camera equality is data-level equality. Historical Clay renderer/trace not recovered; no frame-by-frame proof of rendered camera fidelity. Included renderer is for ten provisional still pairs; no final mesh/cloth, optical effects or native full-sequence Clay reproduction. Prior restored video cadence was 12 fps duplicated to 24 fps; do not claim native 24 fps motion sampling.
+5. V2.9.3 master has `camera.v293_design.focus_lock.screen_center_max_error_px = 33152751616.0`. Separate historical validation reports 0 px maximum in a specific hold interval. Scope and numerical stability require investigation; value preserved verbatim, not silently corrected. Do not use as validated optical accuracy.
+6. Static overlap and landmark ray checks are sampled proxies, not continuous-time collision or full mesh visibility proof. Historical motion blur and DOF were image-space proxies; not physical optics.
+7. 87/100 historical subjective score is provisional; no independent review or formal studio acceptance. The public release cannot yet reproduce the exact Seedance generation or historical video rendering. Missing assets are deliberately withheld, not fabricated.
+
+8. The earlier audit reported 25 samples behind the camera, one positive depth below 0.05 m, and a maximum hold-interval center deviation approximately 1.48e-12 px across 36 samples. These are historical findings, not independently recomputed in RC2. The original 33,152,751,616 px value was not reproduced and its cause is unresolved.
+9. The 20 archived individual stills needed for independent pixel comparison are absent. RC2 verified renderer exit, file counts and 10 output rows against the supplied CSV; this does not establish pixel identity. Font/platform variations can affect sheets.
+
+8. The earlier audit reported 25 samples behind the camera, one positive depth below 0.05 m, and a maximum hold-interval center deviation approximately 1.48e-12 px across 36 samples. These are historical findings, not independently recomputed in RC2. The original 33,152,751,616 px value was not reproduced and its cause is unresolved.
+9. The 20 archived individual stills needed for independent pixel comparison are absent. RC2 verified renderer exit, file counts and 10 output rows against the supplied CSV; this does not establish pixel identity. Font/platform variations can affect sheets.

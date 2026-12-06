@@ -1,0 +1,5 @@
+# Pinned packages tested on Windows with Python 3.12.10; renderer fonts may vary.
+numpy==2.3.5
+scipy==1.17.0
+Pillow==12.3.0
+numba==0.65.1
