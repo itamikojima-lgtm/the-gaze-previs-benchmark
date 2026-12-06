@@ -1,0 +1,41 @@
+[TASK]
+
+Transform @Video1 into a finished 15-second, single-take GRAPHIC CINEMATIC anime film. Preserve its motion and spatial continuity while replacing the simplified clay appearance with the approved character and environment artwork.
+
+[REFERENCE BINDINGS]
+
+@Video1 defines the camera movement, timing, perspective, framing, spatial layout, occlusion, character pose and contact with the floating monolith. Follow its continuous camera motion and original ending composition. Replace its proxy geometry and clay materials with finished illustrated visuals.
+
+@Image1 defines Chrona's character identity and illustration style. Preserve her original facial features, eyes, silver hairstyle, body proportions, costume, accessories, silhouette and colors. Use only her character appearance, not the reference sheet's poses or layout.
+
+@Image2 defines the SANCTIFIED STONE environment design, color palette, stone materials, architectural details, lighting and atmospheric depth. Apply its visual language to the spatial geometry shown in @Video1. Treat the atlas as an art-direction reference, not a storyboard.
+
+[MOTION AND SPATIAL LOCK]
+
+The camera moves through one continuous, coherent three-dimensional environment exactly in the intended sequence of @Video1.
+
+Chrona remains quietly seated on the edge of the floating monolith, maintaining the reference pose and physical contact. Her expression remains calm, mysterious and composed. Only minimal natural secondary movement is permitted.
+
+The floating architecture, monumental rings, suspended runway, platforms and translucent ribbons maintain stable spatial relationships.
+
+Preserve the reference's camera rotation, perspective changes, speed variation, gaze-focused moment and final return to stillness.
+
+[VISUAL STYLE]
+
+High-end 2D graphic cinematic anime illustration.
+
+Broad matte color planes, contour-free rendering, sharp geometric cel shadows, cohesive hair shapes, restrained internal detail and a limited muted color palette.
+
+Elegant fashion-editorial character design within a monumental sacred stone sanctuary.
+
+Soft atmospheric depth, dusty lavender stone, pale ivory architecture and muted blue-gray skies. Render a coherent illustrated world with stable shapes and consistent lighting.
+
+[OUTPUT CONSTRAINTS]
+
+One uninterrupted full-screen cinematic take.
+
+Consistent character identity, costume, anatomy and environment throughout.
+
+No unintended cuts, character redesign, architectural rearrangement, clay appearance, storyboard panels, split screens, text, borders or technical overlays.
+
+Preserve the complete motion sequence and final composition of @Video1.

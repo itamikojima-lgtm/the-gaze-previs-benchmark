@@ -20,7 +20,4 @@ Freeze geometry, camera, duration, prompt, reference art, provider/model and ava
 Arithmetic check must pass; report sample count, exact metric, selection and limitations next to results. The historical 1.1984% is not trajectory accuracy. The historical +37.9416% area change may reflect framing and/or silhouette differences. Technical validation and independent review are separate from creative approval. Missing optical/geometry evidence is not a pass. No causal conclusion from this pilot.
 
 ## RC2 evidence boundary
-The eight annotations are included, but both source videos and comparison images are withheld. Arithmetic is reproducible; label accuracy, alignment and media provenance cannot be independently verified from this package. Historical results remain descriptive.
-
-## RC2 evidence boundary
-The eight annotations are included, but both source videos and comparison images are withheld. Arithmetic is reproducible; label accuracy, alignment and media provenance cannot be independently verified from this package. Historical results remain descriptive.
+The eight annotations are included, but the generated source video and comparison images are withheld; the Clay reference is available for viewing. Arithmetic is reproducible; label accuracy, alignment and media provenance cannot be independently verified from this package. Historical results remain descriptive.

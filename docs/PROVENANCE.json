@@ -20,10 +20,10 @@
     "Curate run record and metrics; rewrite verification script to check local metrics",
     "Recommended prompt transcribed from source; exact provider submission unverified",
     "RC2 removes media, all comparison images, generation directory and Python cache; modifies renderer font handling. Historical hashes do not identify modified files.",
-    "RC2 removes media, all comparison images, generation directory and Python cache; modifies renderer font handling. Historical hashes do not identify modified files.",
     "RC3 replaces unsupported bullet glyphs in comparison sheet headings with ASCII separators.",
     "RC4 updates the proposed attribution label to Sound In Form; no code or numeric data changes.",
-    "Release adds approved file-specific license notices and removes superseded private-review notices."
+    "Release adds approved file-specific license notices and removes superseded private-review notices.",
+    "Added a 720p Clay reference, owner-identified environment atlas and reported prompt under a separate rights notice; exact provider upload remains unverified."
   ],
   "withheld_assets": [
     {
@@ -36,8 +36,8 @@
       "reason": "contains withheld generated footage"
     },
     {
-      "role": "character and environment art",
-      "reason": "rights and exact uploads unverified"
+      "role": "character reference artwork and other environment artwork",
+      "reason": "not included; selected environment atlas is separately included under its own rights notice"
     },
     {
       "role": "comparison images",

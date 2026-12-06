@@ -1,6 +1,6 @@
 # Known limitations and unresolved issues
 
-1. One reported Seedance 2.5 take; no image-only control, repetitions, provider receipt, seed, exact submitted prompt, exact reference uploads or privacy-setting confirmation.
+1. One reported Seedance 2.5 take; no image-only control, repetitions, provider receipt, independently verified seed or prompt, exact reference uploads or privacy-setting confirmation. The owner reports seed 66309 and the included prompt; the provider record has not been independently verified.
 2. Only 8/360 frames manually measured (2.22%); purposive visible-person selection. No full sequence landmark or silhouette audit, 3D camera reconstruction, exact roll or timing error. Bbox area confounded by proxy vs final character hair and clothing.
 3. Historical output: 361 frames / 15.041667 s video stream (15.072 s container) with AAC audio; silent 360-frame target not met. Generated footage is withheld, so these metadata are historical records, not newly re-probed.
 4. V2.9.4 camera equality is data-level equality. Historical Clay renderer/trace not recovered; no frame-by-frame proof of rendered camera fidelity. Included renderer is for ten provisional still pairs; no final mesh/cloth, optical effects or native full-sequence Clay reproduction. Prior restored video cadence was 12 fps duplicated to 24 fps; do not claim native 24 fps motion sampling.

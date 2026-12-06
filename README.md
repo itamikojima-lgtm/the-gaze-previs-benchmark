@@ -12,7 +12,9 @@ A single-shot exploratory case study of numerical camera design and screen-space
 - `evaluation/`: eight manual bounding-box samples and arithmetic verifier.
 - `docs/`: protocol, limitations, provenance, validation and proposed licenses.
 
-No videos, comparison images, or creative generation prompts are included. The renderer produces images locally; these are derived proxies, not the historical full video. Generated media, character artwork and environment artwork are withheld. The geometry, joints and rendering code may nevertheless embody creative design; their licensing scope requires rights-holder review.
+A Clay reference video, environment atlas and reported prompt are included under `references/` for viewing only; see their separate rights notice. No generated video, comparison image or character reference image is included. The renderer produces images locally; these are derived proxies, not the historical full video. The generated video and character reference artwork are withheld. The geometry, joints and rendering code may nevertheless embody creative design; their licensing scope requires rights-holder review.
+
+See [reference materials](references/README.md) for the reported inputs, seed and separate usage terms.
 
 ## Reproduction
 Windows / Python 3.12.10 was tested in a fresh virtual environment with pinned packages in `requirements.txt`. From this directory:
