@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reproduce the 120 Hz static proxy checks with the pinned V2.9.3 source."""
 import argparse, pathlib, hashlib, json, numpy as np
 from build_overlay import D,SHA,BLOCKS,RIBBONS
