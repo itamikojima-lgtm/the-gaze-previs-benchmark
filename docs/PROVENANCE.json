@@ -23,7 +23,8 @@
     "RC3 replaces unsupported bullet glyphs in comparison sheet headings with ASCII separators.",
     "RC4 updates the proposed attribution label to Sound In Form; no code or numeric data changes.",
     "Release adds approved file-specific license notices and removes superseded private-review notices.",
-    "Added a 720p Clay reference, owner-identified environment atlas and reported prompt under a separate rights notice; exact provider upload remains unverified."
+    "Added a 720p Clay reference, owner-identified environment atlas and reported prompt under a separate rights notice; exact provider upload remains unverified.",
+    "Public audit fix: correct renderer heading, separate generated outputs from archived data, clarify license scope, deduplicate limitations, and add automated integrity and numeric reproduction checks. Historical verification records remain unchanged."
   ],
   "withheld_assets": [
     {

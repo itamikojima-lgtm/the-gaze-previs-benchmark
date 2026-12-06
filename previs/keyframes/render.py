@@ -1,10 +1,18 @@
-import json, math, csv, pathlib, os
+# SPDX-License-Identifier: MIT
+import argparse, json, math, csv, pathlib, os
 import numpy as np
 from scipy.spatial.transform import Rotation
 from PIL import Image, ImageDraw, ImageFont
 from numba import njit
-P=pathlib.Path(__file__).parent
-S=json.loads((P/'source_samples.json').read_text()); O=json.loads((P/'spatial_overlay.json').read_text())
+P=pathlib.Path(__file__).resolve().parent
+ap=argparse.ArgumentParser(description='Render static keyframe proxies without changing the archive.')
+ap.add_argument('--output-dir', type=pathlib.Path, default=P.parents[1]/'build'/'keyframes')
+args=ap.parse_args()
+OUT=args.output_dir.resolve()
+if OUT == P or P in OUT.parents:
+ raise SystemExit('Output must be outside the archived keyframe directory')
+OUT.mkdir(parents=True, exist_ok=True)
+S=json.loads((P/'source_samples.json').read_text(encoding='utf-8')); O=json.loads((P/'spatial_overlay.json').read_text(encoding='utf-8'))
 assert S['sha']==O['source']['git_blob_sha1']
 W,H=1280,720
 BASE=[]; ADD=[]
@@ -96,14 +104,14 @@ rows=[];pairs=[]
 for k,frame in enumerate(S['frames'],1):
  f,name,pos,q,lens=frame; ims=[];masks=[]
  for ver,expanded in [('V293',False),('V294',True)]:
-  im,mask=render(frame,expanded);p=P/ver;p.mkdir(exist_ok=True);fn=f'KF{k:02d}_F{f:03d}_{f/24:06.3f}s.png';Image.fromarray(im).save(p/fn);ims.append(Image.fromarray(im));masks.append(mask)
+  im,mask=render(frame,expanded);p=OUT/ver;p.mkdir(exist_ok=True);fn=f'KF{k:02d}_F{f:03d}_{f/24:06.3f}s.png';Image.fromarray(im).save(p/fn);ims.append(Image.fromarray(im));masks.append(mask)
  changed=np.count_nonzero(np.any(np.asarray(ims[0])!=np.asarray(ims[1]),axis=2));added=np.count_nonzero(masks[1]>=3);basechar=np.count_nonzero(masks[0]==2);newchar=np.count_nonzero(masks[1]==2);lost=np.count_nonzero((masks[0]==2)&(masks[1]!=2));oldcovered=np.count_nonzero((masks[0]==1)&(masks[1]>=3));rows.append(dict(kf=f'KF{k:02d}',frame=f,time_s=f/24,phase=name,x=pos[0],y=pos[1],z=pos[2],qx=q[0],qy=q[1],qz=q[2],qw=q[3],focal_mm=lens,new_visible_pct=added/(W*H)*100,changed_pct=changed/(W*H)*100,character_pixels_v293=basechar,character_pixels_v294=newchar,character_pixels_lost=lost,existing_geometry_pixels_covered=oldcovered));pairs.append(ims);print(k,name,rows[-1]['new_visible_pct'],lost,flush=True)
-with (P/'camera_and_metrics.csv').open('w') as file:w=csv.DictWriter(file,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+with (OUT/'camera_and_metrics.csv').open('w', encoding='utf-8', newline='') as file:w=csv.DictWriter(file,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
 # 2 readable 5-pair sheets plus all-pair compact overview
 for ix,indices in enumerate([range(5),range(5,10),range(10)]):
- tw=768 if ix<2 else 576;th=tw*9//16;pad=34;gap=18;rowh=th+67;sw=2*tw+2*pad+gap;sh=155+len(indices)*rowh+55;sheet=Image.new('RGB',(sw,sh),'#182932');d=ImageDraw.Draw(sheet);d.text((pad,24),'THE GAZE  /  ENHANCED SPATIAL DEPTH',font=font(30 if ix<2 else 24,True),fill='#F0E9DB');d.text((pad,67),'IDENTICAL CAMERA  窶｢  STATIC 3D PROXY  窶｢  24 FPS',font=font(18),fill='#A7BDC4');d.text((pad,113),'V2.9.3   BASE',font=font(20,True),fill='#C6D1D2');d.text((pad+tw+gap,113),'V2.9.4   EXTENDED',font=font(20,True),fill='#D7BEA1');
+ tw=768 if ix<2 else 576;th=tw*9//16;pad=34;gap=18;rowh=th+67;sw=2*tw+2*pad+gap;sh=155+len(indices)*rowh+55;sheet=Image.new('RGB',(sw,sh),'#182932');d=ImageDraw.Draw(sheet);d.text((pad,24),'THE GAZE  /  ENHANCED SPATIAL DEPTH',font=font(30 if ix<2 else 24,True),fill='#F0E9DB');d.text((pad,67),'IDENTICAL CAMERA  |  STATIC 3D PROXY  |  24 FPS',font=font(18),fill='#A7BDC4');d.text((pad,113),'V2.9.3   BASE',font=font(20,True),fill='#C6D1D2');d.text((pad+tw+gap,113),'V2.9.4   EXTENDED',font=font(20,True),fill='#D7BEA1');
  for m,i in enumerate(indices):
   y=155+m*rowh;r=rows[i];d.text((pad,y),f"{r['kf']}   {r['time_s']:06.3f}s   /   {r['phase']}",font=font(19,True),fill='#F0E9DB');d.text((pad+tw+gap,y),f"{r['focal_mm']:.1f} mm   |   added: {r['new_visible_pct']:.2f}%",font=font(18),fill='#A7BDC4');
   for col,im in enumerate(pairs[i]):sheet.paste(im.resize((tw,th),Image.Resampling.LANCZOS),(pad+col*(tw+gap),y+32));
   d.line((pad,y+rowh-12,sw-pad,y+rowh-12),fill='#38505C')
- d.text((pad,sh-39),'Flat-shaded geometry; no final character mesh, cloth simulation, DOF or motion blur.',font=font(15),fill='#A7BDC4');sheet.save(P/(['comparison_01-05.png','comparison_06-10.png','comparison_all.png'][ix]))
+ d.text((pad,sh-39),'Flat-shaded geometry; no final character mesh, cloth simulation, DOF or motion blur.',font=font(15),fill='#A7BDC4');sheet.save(OUT/(['comparison_01-05.png','comparison_06-10.png','comparison_all.png'][ix]))

@@ -10,6 +10,3 @@
 
 8. The earlier audit reported 25 samples behind the camera, one positive depth below 0.05 m, and a maximum hold-interval center deviation approximately 1.48e-12 px across 36 samples. These are historical findings, not independently recomputed in RC2. The original 33,152,751,616 px value was not reproduced and its cause is unresolved.
 9. The 20 archived individual stills needed for independent pixel comparison are absent. RC2 verified renderer exit, file counts and 10 output rows against the supplied CSV; this does not establish pixel identity. Font/platform variations can affect sheets.
-
-8. The earlier audit reported 25 samples behind the camera, one positive depth below 0.05 m, and a maximum hold-interval center deviation approximately 1.48e-12 px across 36 samples. These are historical findings, not independently recomputed in RC2. The original 33,152,751,616 px value was not reproduced and its cause is unresolved.
-9. The 20 archived individual stills needed for independent pixel comparison are absent. RC2 verified renderer exit, file counts and 10 output rows against the supplied CSV; this does not establish pixel identity. Font/platform variations can affect sheets.
